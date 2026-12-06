@@ -1,16 +1,16 @@
-using System.Reflection;
+﻿using System.Reflection;
 using HarmonyLib;
 using IPA;
 using IPALogger = IPA.Logging.Logger;
 
-namespace AutoReplay
+namespace AutoPlay
 {
     [Plugin(RuntimeOptions.SingleStartInit)]
     public class Plugin
     {
         public static Plugin Instance { get; private set; }
         public static IPALogger Log { get; private set; }
-        public const string HarmonyId = "com.autoreplay.beatsaber";
+        public const string HarmonyId = "com.autoplay.beatsaber";
         private Harmony _harmony;
 
         [Init]
@@ -18,7 +18,7 @@ namespace AutoReplay
         {
             Instance = this;
             Log = logger;
-            Log.Info("AutoReplay initialized.");
+            Log.Info("AutoPlay initialized.");
         }
 
         [OnStart]
@@ -28,11 +28,11 @@ namespace AutoReplay
             {
                 _harmony = new Harmony(HarmonyId);
                 _harmony.PatchAll(Assembly.GetExecutingAssembly());
-                Log.Info("AutoReplay Harmony patches applied successfully.");
+                Log.Info("AutoPlay Harmony patches applied successfully.");
             }
             catch (System.Exception ex)
             {
-                Log.Error($"AutoReplay Harmony patching failed: {ex}");
+                Log.Error($"AutoPlay Harmony patching failed: {ex}");
             }
         }
 
@@ -45,7 +45,7 @@ namespace AutoReplay
             }
             catch (System.Exception ex)
             {
-                Log.Error($"AutoReplay Harmony unpatching failed: {ex}");
+                Log.Error($"AutoPlay Harmony unpatching failed: {ex}");
             }
         }
     }

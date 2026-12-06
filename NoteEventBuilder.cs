@@ -1,16 +1,16 @@
-using UnityEngine;
+﻿using UnityEngine;
 using BeatLeader.Models.Replay;
 using BeatLeader.Utils;
 using Vector3 = UnityEngine.Vector3;
 using BLNoteCutInfo = BeatLeader.Models.Replay.NoteCutInfo;
 
-namespace AutoReplay
+namespace AutoPlay
 {
     public static class NoteEventBuilder
     {
         public static NoteEvent Create115NoteEvent(NoteData note, bool noArrows = false)
         {
-            Vector3 notePos = AutoReplayMath.GetNotePos(note);
+            Vector3 notePos = AutoPlayMath.GetNotePos(note);
 
             Vector3 cutDir = Vector3.down;
             Vector3 cutNormal = Vector3.right;
@@ -43,9 +43,9 @@ namespace AutoReplay
                 saberType = (int)note.colorType,
                 timeDeviation = 0.0f,
                 cutAngle = 0.0f,
-                cutPoint = AutoReplayMath.ToBLVector(notePos),
-                cutNormal = AutoReplayMath.ToBLVector(cutNormal),
-                saberDir = AutoReplayMath.ToBLVector(cutDir)
+                cutPoint = AutoPlayMath.ToBLVector(notePos),
+                cutNormal = AutoPlayMath.ToBLVector(cutNormal),
+                saberDir = AutoPlayMath.ToBLVector(cutDir)
             };
 
             int noteId = ReplayDataUtils.ComputeNoteId(note, false, false, false);

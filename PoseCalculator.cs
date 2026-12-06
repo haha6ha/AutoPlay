@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using Vector3 = UnityEngine.Vector3;
 using Quaternion = UnityEngine.Quaternion;
 
-namespace AutoReplay
+namespace AutoPlay
 {
     public static class PoseCalculator
     {
@@ -15,7 +15,7 @@ namespace AutoReplay
         public static (Vector3 position, Quaternion rotation) CalculateHeadPose(float t, List<ObstacleData> obstacles, bool mirror = false)
         {
             float targetX = 0f;
-            float targetY = AutoReplayMath.BaseHeadHeight;
+            float targetY = AutoPlayMath.BaseHeadHeight;
             float targetRoll = 0f;
             float targetPitch = 0f;
 
@@ -77,7 +77,7 @@ namespace AutoReplay
             if (ceilingLane2 && ceilingLane3)
             {
                 // 第2、3轨同时有顶部掩体 -> 蹲下
-                targetY = Mathf.Min(targetY, AutoReplayMath.DuckHeadHeight);
+                targetY = Mathf.Min(targetY, AutoPlayMath.DuckHeadHeight);
                 targetPitch = Mathf.Max(targetPitch, 10f);
             }
             else if (ceilingTiltX > 0f)
@@ -96,7 +96,7 @@ namespace AutoReplay
 
         public static (Vector3 position, Quaternion rotation) CalculateHandPose(float t, List<NoteSwingData> swings, List<NoteData> bombs, bool isLeft)
         {
-            Vector3 wrist = isLeft ? AutoReplayMath.LeftWristBase : AutoReplayMath.RightWristBase;
+            Vector3 wrist = isLeft ? AutoPlayMath.LeftWristBase : AutoPlayMath.RightWristBase;
             Quaternion rot = NoteSwingPlanner.SampleHandRotation(t, swings, bombs, isLeft);
             return (wrist, rot);
         }

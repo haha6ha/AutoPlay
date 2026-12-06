@@ -65,10 +65,10 @@ Feel free to tell me what kind of mods you'd like to see—if I feel like doing 
 
 ```
 AutoPlay/
-├── auto_replay.csproj        # Project file
-├── AutoReplayGenerator.cs    # Replay data generation core
-├── AutoReplayManager.cs      # Automation dispatch hub: fetches map & modifiers, drives generation and playback
-├── AutoReplayMath.cs         # Math & kinematics utility library
+├── auto_play.csproj          # Project file
+├── AutoPlayGenerator.cs      # Replay data generation core
+├── AutoPlayManager.cs        # Automation dispatch hub: fetches map & modifiers, drives generation and playback
+├── AutoPlayMath.cs           # Math & kinematics utility library
 ├── LeaderboardPatches.cs     # Button / UI patches
 ├── NoteEventBuilder.cs       # Note cut event builder
 ├── NoteSwingPlanner.cs       # Saber swing planning algorithm (near perfect)

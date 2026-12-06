@@ -1,6 +1,6 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 
-namespace AutoReplay
+namespace AutoPlay
 {
     [HarmonyPatch(typeof(LevelFilteringNavigationController), "DidActivate")]
     public static class LevelFilteringNavigationControllerPatch

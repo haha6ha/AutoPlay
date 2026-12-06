@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Reflection;
 using HarmonyLib;
 using BeatLeader.Models.Replay;
 
-namespace AutoReplay
+namespace AutoPlay
 {
     public static class ReplayFileSaver
     {

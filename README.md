@@ -62,10 +62,10 @@
 
 ```
 AutoPlay/
-├── auto_replay.csproj        # 项目文件
-├── AutoReplayGenerator.cs    # 回放数据生成核心
-├── AutoReplayManager.cs      # 自动化调度中枢，获取选定谱面及修饰符并驱动生成与播放流程
-├── AutoReplayMath.cs         # 数学与运动学工具库
+├── auto_play.csproj          # 项目文件
+├── AutoPlayGenerator.cs      # 回放数据生成核心
+├── AutoPlayManager.cs        # 自动化调度中枢，获取选定谱面及修饰符并驱动生成与播放流程
+├── AutoPlayMath.cs           # 数学与运动学工具库
 ├── LeaderboardPatches.cs     # 按钮控件
 ├── NoteEventBuilder.cs       # 音符击打事件构建器
 ├── NoteSwingPlanner.cs       # 剑挥砍的算法，几乎都完美了

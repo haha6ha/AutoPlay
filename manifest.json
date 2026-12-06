@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-ModList/master/PluginInfo.schema.json",
-  "name": "AutoReplay",
-  "id": "AutoReplay",
+  "name": "AutoPlay",
+  "id": "AutoPlay",
   "version": "1.0.0",
   "gameVersion": "1.40.8",
-  "author": "AutoReplay",
+  "author": "AutoPlay",
   "description": "Auto Play Replay Generator for BeatLeader",
   "dependsOn": {
     "BSIPA": "^4.3.0",
-    "BeatLeader": "^0.9.33"
+    "BeatLeader": ">=0.9.33"
   },
   "loadBefore": [],
   "loadAfter": ["BeatLeader"]

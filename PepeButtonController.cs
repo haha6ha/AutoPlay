@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Net;
 using System.Threading.Tasks;
@@ -8,17 +8,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace AutoReplay
+namespace AutoPlay
 {
     /// <summary>
     /// 把 Pepe 按钮放在世界坐标 (2.1, 0.6, 3.2), 也就是歌曲列表和排行榜之间, 并朝向玩家。
     /// 用 BSML 的 FloatingScreen 承载 (自带射线检测), 按钮本体是自己建的 Image + Button,
     /// 使用游戏的 UINoGlow 材质, 所以不发光。
-    /// GIF 首次运行时从 GifUrl 下载并缓存到 UserData/AutoReplay/bs-pepe.gif。
+    /// GIF 首次运行时从 GifUrl 下载并缓存到 UserData/AutoPlay/bs-pepe.gif。
     /// </summary>
     public static class PepeButtonController
     {
-        private const string ScreenName = "AutoReplayPepeScreen";
+        private const string ScreenName = "AutoPlayPepeScreen";
         private const string GifUrl = "https://beatleader.com/assets/bs-pepe.gif";
 
         // ===== 可调参数 =====
@@ -96,7 +96,7 @@ namespace AutoReplay
                 Plugin.Log?.Info("[PepeButton] Clicked.");
                 try
                 {
-                    AutoReplayManager.Instance.StartAutoPlay();
+                    AutoPlayManager.Instance.StartAutoPlay();
                 }
                 catch (Exception ex)
                 {
@@ -191,7 +191,7 @@ namespace AutoReplay
 
             using (var wc = new WebClient())
             {
-                wc.Headers[HttpRequestHeader.UserAgent] = "AutoReplay/1.0 (BeatSaber mod)";
+                wc.Headers[HttpRequestHeader.UserAgent] = "AutoPlay/1.0 (BeatSaber mod)";
                 byte[] bytes = await wc.DownloadDataTaskAsync(GifUrl);
 
                 if (!IsGif(bytes))
@@ -217,7 +217,7 @@ namespace AutoReplay
                     _loading = true;
                     try
                     {
-                        string gifPath = Path.Combine(Environment.CurrentDirectory, "UserData", "AutoReplay", "bs-pepe.gif");
+                        string gifPath = Path.Combine(Environment.CurrentDirectory, "UserData", "AutoPlay", "bs-pepe.gif");
 
                         byte[] bytes = await GetGifBytesAsync(gifPath);
                         if (bytes == null)

@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AutoReplay
+namespace AutoPlay
 {
     public struct PoseKey
     {
@@ -68,7 +68,7 @@ namespace AutoReplay
             for (int i = 0; i < n; i++)
             {
                 var note = notes[i];
-                v[i] = (AutoReplayMath.GetNotePos(note) - wristPos).normalized;
+                v[i] = (AutoPlayMath.GetNotePos(note) - wristPos).normalized;
                 hitQ[i] = Quaternion.LookRotation(v[i], Vector3.up);
 
                 float gap = (i > 0) ? note.time - notes[i - 1].time : float.MaxValue;
@@ -167,7 +167,7 @@ namespace AutoReplay
                 float preStart = notes[s].time - preT[k];
                 Quaternion preStartPose = PoseAt(axis[s], hitQ[s], -preA[k]);
 
-                if (k == 0) Add(track, preStart - LeadInTime, AutoReplayMath.PoseUp);
+                if (k == 0) Add(track, preStart - LeadInTime, AutoPlayMath.PoseUp);
                 Connect(track, preStart, preStartPose);
 
                 // 预挥: 在第一个块的切割平面内, 从 -preA 扫到 0
@@ -260,7 +260,7 @@ namespace AutoReplay
         // ================= 采样 =================
         public static Quaternion SampleHandRotation(float t, List<NoteSwingData> swings, List<NoteData> bombs, bool isLeft)
         {
-            if (swings == null || swings.Count == 0) return AutoReplayMath.PoseUp;
+            if (swings == null || swings.Count == 0) return AutoPlayMath.PoseUp;
 
             // 二分: 第一个 命中时刻 >= t 的音符
             int lo = 0, hi = swings.Count - 1, idx = swings.Count;
@@ -354,7 +354,7 @@ namespace AutoReplay
             for (int j = 1; j < steps; j++)
             {
                 float u = j / (float)steps;
-                Add(tr, t0 + dur * u, BombAvoider.AimSlerp(from.q, target, AutoReplayMath.SmoothStep(u)));
+                Add(tr, t0 + dur * u, BombAvoider.AimSlerp(from.q, target, AutoPlayMath.SmoothStep(u)));
             }
         }
 
@@ -383,7 +383,7 @@ namespace AutoReplay
                     if (gap <= ForceChainGap || gap <= DotChainGap) join = true;
                     else if (gap <= ChainGap)
                     {
-                        Vector3 delta = AutoReplayMath.GetNotePos(notes[e + 1]) - AutoReplayMath.GetNotePos(notes[e]);
+                        Vector3 delta = AutoPlayMath.GetNotePos(notes[e + 1]) - AutoPlayMath.GetNotePos(notes[e]);
                         delta.z = 0f;
                         float dist = delta.magnitude;
                         join = dist >= 0.05f && Vector3.Dot(d, delta / dist) >= ChainAlign;
@@ -412,7 +412,7 @@ namespace AutoReplay
         {
             if (gap > ChainGap) return false;
 
-            Vector3 delta = AutoReplayMath.GetNotePos(note) - AutoReplayMath.GetNotePos(prev);
+            Vector3 delta = AutoPlayMath.GetNotePos(note) - AutoPlayMath.GetNotePos(prev);
             delta.z = 0f;
             float dist = delta.magnitude;
             if (dist < 0.05f) return false;
@@ -427,10 +427,10 @@ namespace AutoReplay
             return note.cutDirection != NoteCutDirection.Any && note.cutDirection != NoteCutDirection.None;
         }
 
-        // 角度: 0=上, 90=右, 180=下, 270=左 (和 AutoReplayMath.GetCutAngle 一致)
+        // 角度: 0=上, 90=右, 180=下, 270=左 (和 AutoPlayMath.GetCutAngle 一致)
         static Vector3 CutDir(NoteData note)
         {
-            float a = AutoReplayMath.GetCutAngle(note) * Mathf.Deg2Rad;
+            float a = AutoPlayMath.GetCutAngle(note) * Mathf.Deg2Rad;
             return new Vector3(Mathf.Sin(a), Mathf.Cos(a), 0f).normalized;
         }
     }
@@ -487,7 +487,7 @@ namespace AutoReplay
             Configure(wrist);
 
             var bl = new List<Bomb>(bombs.Count);
-            foreach (var b in bombs) bl.Add(new Bomb { t = b.time, p = AutoReplayMath.GetNotePos(b) });
+            foreach (var b in bombs) bl.Add(new Bomb { t = b.time, p = AutoPlayMath.GetNotePos(b) });
             bl.Sort((x, y) => x.t.CompareTo(y.t));
             Bomb[] B = bl.ToArray();
             List<Vector3> cands = BuildCandidates(notes, bombs);
@@ -640,7 +640,7 @@ namespace AutoReplay
             hit = 0; near = 0;
             Configure(wrist);
             var bl = new List<Bomb>(bombs.Count);
-            foreach (var b in bombs) bl.Add(new Bomb { t = b.time, p = AutoReplayMath.GetNotePos(b) });
+            foreach (var b in bombs) bl.Add(new Bomb { t = b.time, p = AutoPlayMath.GetNotePos(b) });
             bl.Sort((x, y) => x.t.CompareTo(y.t));
             Bomb[] B = bl.ToArray();
             int logged = 0;
@@ -729,8 +729,8 @@ namespace AutoReplay
                 }
                 if (cnt > 0) { sx += lx / cnt; sy += ly / cnt; layers++; }
             }
-            if (layers == 0) return new Vector3(GridCenterX, GridCenterY, AutoReplayMath.CutDistanceZ);
-            return new Vector3(sx / layers, sy / layers, AutoReplayMath.CutDistanceZ);
+            if (layers == 0) return new Vector3(GridCenterX, GridCenterY, AutoPlayMath.CutDistanceZ);
+            return new Vector3(sx / layers, sy / layers, AutoPlayMath.CutDistanceZ);
         }
 
         // ---------- 选点: 候选点里 "真的躲得开(按炸弹飞行轨迹检测)" 的, 离目标最近 ----------
@@ -783,7 +783,7 @@ namespace AutoReplay
             List<Vector3> all = BuildGrid(notes, bombs);
             for (float x = -1.05f; x <= 1.051f; x += 0.15f)
                 for (float y = 0.55f; y <= 1.951f; y += 0.15f)
-                    AddUnique(all, new Vector3(x, y, AutoReplayMath.CutDistanceZ));
+                    AddUnique(all, new Vector3(x, y, AutoPlayMath.CutDistanceZ));
             return all;
         }
 
@@ -792,8 +792,8 @@ namespace AutoReplay
         static List<Vector3> BuildGrid(List<NoteData> notes, List<NoteData> bombs)
         {
             var basePts = new List<Vector3>();
-            if (notes != null) foreach (var n in notes) AddUnique(basePts, AutoReplayMath.GetNotePos(n));
-            foreach (var b in bombs) AddUnique(basePts, AutoReplayMath.GetNotePos(b));
+            if (notes != null) foreach (var n in notes) AddUnique(basePts, AutoPlayMath.GetNotePos(n));
+            foreach (var b in bombs) AddUnique(basePts, AutoPlayMath.GetNotePos(b));
             var all = new List<Vector3>(basePts);
             for (int i = 0; i < basePts.Count; i++)
                 for (int j = i + 1; j < basePts.Count; j++)
